@@ -8,3 +8,6 @@ export default function ThemeToggle(){
     <button onClick={toggleTheme} className="p-2 bg-gray-300 rounder">Toggle Theme</button>
   );
 }
+
+
+
