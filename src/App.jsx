@@ -10,7 +10,7 @@ function App(){
     <ThemeProvider>
       <Router>
     <div className="min-h-screen p-4 bg-white dark:bg-gray-900 dark:text-white transition-colors">
-     
+      <Navbar/>
       <ThemeToggle/>
       <Routes>
         <Route path="/" element={<Home />}/>

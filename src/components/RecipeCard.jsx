@@ -1,20 +1,37 @@
-import { useState } from "react";
-import {link} from "react-router-dom";
+import { Link } from 'react-router-dom'
+import { useState, useEffect } from 'react'
 
-export default function RecipeCard({recipe}){
-  const[isFav,setIsFav]=useState(false);
+export default function RecipeCard({ recipe }) {
+  const [fav, setFav] = useState(false)
 
-  return(
-    <div className="border rounded-lg p-3 shadow">
-      <img src="{recipe.strMealThumb}" alt="{recipe.strMeal}" className="w-full rounded" />
-      <h3 className="text-lg font-bold">{recipe.strMeal}</h3>
-      <p>{recipe.strCategory}</p>
-      <button onClick={()=>setIsFav(!isFav)}
-        className="text-red-500 text-2xl">
-          {isFav ? "like" : "dislike"} 
+  useEffect(() => {
+    const storedFavs = JSON.parse(localStorage.getItem('favorites')) || []
+    setFav(storedFavs.includes(recipe.id))
+  }, [recipe.id])
+
+  const toggleFavorite = () => {
+    const storedFavs = JSON.parse(localStorage.getItem('favorites')) || []
+    let updatedFavs
+    if (storedFavs.includes(recipe.id)) {
+      updatedFavs = storedFavs.filter(id => id !== recipe.id)
+    } else {
+      updatedFavs = [...storedFavs, recipe.id]
+    }
+    localStorage.setItem('favorites', JSON.stringify(updatedFavs))
+    setFav(!fav)
+  }
+
+  return (
+    <div className="border rounded-lg shadow p-3 bg-white dark:bg-gray-800">
+      <img src={recipe.image} alt={recipe.name} className="w-full h-48 object-cover rounded" />
+      <h3 className="text-lg font-semibold mt-2">{recipe.name}</h3>
+      <p className="text-sm text-gray-500 dark:text-gray-400">{recipe.cuisine}</p>
+      <button onClick={toggleFavorite} className="text-xl mt-2">
+        {fav ? "**" : "*"}
       </button>
-      <link to={`/recipe/${recipe.isMeal}`} className="text-blue-500 block mt-2">
-      View Details</link>
+      <Link to={`/recipe/${recipe.id}`} className="block mt-2 text-blue-500 hover:underline">
+        View Details
+      </Link>
     </div>
   )
 }
